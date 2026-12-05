@@ -60,6 +60,9 @@ export function SiteHeader() {
       {open ? (
         <div className="shell mobile-panel" id={menuId}>
           <nav aria-label="Mobile">
+            <Link href="/?audience=brand#contact" onClick={() => setOpen(false)}>
+              Book a call
+            </Link>
             <Link href="/?audience=creator#contact" onClick={() => setOpen(false)}>
               Join the network
             </Link>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useActionState, useEffect, useId, useState, type ReactNode } from "react";
 import { submitLead } from "@/app/actions";
@@ -19,6 +20,7 @@ const fieldOrder: FieldName[] = [
   "budget",
   "platform",
   "audienceSize",
+  "niche",
   "goals",
 ];
 
@@ -55,7 +57,8 @@ function LeadFormFields({
   useEffect(() => {
     const key = fieldOrder.find((name) => state.errors[name]);
     if (!key) return;
-    document.getElementById(key)?.focus();
+    const elementId = key === "niche" ? "creator-niche" : key;
+    document.getElementById(elementId)?.focus();
   }, [state]);
 
   function choose(next: Audience) {
@@ -213,25 +216,36 @@ function LeadFormFields({
               aria-describedby={state.errors.company ? "company-error" : "company-hint"}
             />
           </Field>
-          <Field id="platform" label="Platform" required error={state.errors.platform}>
-            <select
-              id="platform"
-              name="platform"
-              required
-              defaultValue=""
-              aria-invalid={state.errors.platform ? true : undefined}
-              aria-describedby={state.errors.platform ? "platform-error" : undefined}
-            >
-              <option value="" disabled>
-                Select a platform
-              </option>
+          <fieldset
+            className="field"
+            id="platform"
+            tabIndex={-1}
+            aria-invalid={state.errors.platform ? true : undefined}
+            aria-describedby={
+              state.errors.platform ? "platform-hint platform-error" : "platform-hint"
+            }
+          >
+            <legend className="label-row">
+              <span>Platforms</span>
+              <span className="req">Required</span>
+            </legend>
+            <div className="checks">
               {PLATFORMS.map((platform) => (
-                <option key={platform} value={platform}>
+                <label key={platform}>
+                  <input type="checkbox" name="platform" value={platform} />
                   {platform}
-                </option>
+                </label>
               ))}
-            </select>
-          </Field>
+            </div>
+            <span className="hint" id="platform-hint">
+              Select every platform where you explain technology.
+            </span>
+            {state.errors.platform ? (
+              <span className="field-error" id="platform-error" role="alert">
+                {state.errors.platform}
+              </span>
+            ) : null}
+          </fieldset>
           <Field
             id="audienceSize"
             label="Audience size"
@@ -259,6 +273,24 @@ function LeadFormFields({
               ))}
             </select>
           </Field>
+          <Field
+            id="creator-niche"
+            label="Niche"
+            required
+            error={state.errors.niche}
+            hint="The technology subject you can teach."
+          >
+            <input
+              id="creator-niche"
+              name="niche"
+              type="text"
+              required
+              minLength={2}
+              maxLength={160}
+              aria-invalid={state.errors.niche ? true : undefined}
+              aria-describedby={state.errors.niche ? "creator-niche-error" : "creator-niche-hint"}
+            />
+          </Field>
         </fieldset>
       )}
 
@@ -267,7 +299,11 @@ function LeadFormFields({
         label="Goals"
         required
         error={state.errors.goals}
-        hint="What you sell or what you teach, and what a useful next step would be."
+        hint={
+          kind === "creator"
+            ? "What a useful next step would be."
+            : "What you sell, and what a useful next step would be."
+        }
       >
         <textarea
           id="goals"
@@ -289,11 +325,14 @@ function LeadFormFields({
 
       <p className="privacy" id="privacy-note">
         We store this note on the studio’s server so we can reply. We do not email it anywhere,
-        and we do not add you to a mailing list. Do not include secrets or customer data.
+        and we do not add you to a mailing list. Do not include secrets or customer data.{" "}
+        <Link href="/privacy" className="text-link">
+          Privacy
+        </Link>
       </p>
 
       <button type="submit" className="btn btn-signal" disabled={pending}>
-        {pending ? "Submitting…" : "Submit"}
+        {pending ? "Sending…" : kind === "creator" ? "Join the network" : "Book a call"}
       </button>
     </form>
   );

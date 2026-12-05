@@ -7,14 +7,18 @@ export const siteDescription =
 
 export const siteTagline = "Influencer marketing for technology companies.";
 
+const productionOrigin = "https://briovantage.com";
+
 export function siteUrl() {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
-  if (!raw) return "http://localhost:3000";
-  try {
-    return new URL(raw).origin;
-  } catch {
-    return "http://localhost:3000";
+  if (raw) {
+    try {
+      return new URL(raw).origin;
+    } catch {
+      // Ignore a malformed override and use the origin for this environment.
+    }
   }
+  return process.env.NODE_ENV === "production" ? productionOrigin : "http://localhost:3000";
 }
 
 export function pageMeta({

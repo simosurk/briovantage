@@ -15,6 +15,7 @@ export type FieldName =
   | "budget"
   | "platform"
   | "audienceSize"
+  | "niche"
   | "goals";
 
 export type FieldErrors = Partial<Record<FieldName, string>>;
@@ -41,6 +42,7 @@ export type Lead = {
   budget: string;
   platform: string;
   audienceSize: string;
+  niche: string;
   goals: string;
 };
 
@@ -59,6 +61,21 @@ function clean(value: string) {
   return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim();
 }
 
+function selectedPlatforms(value: string) {
+  return value
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+function platformListError(value: string) {
+  const parts = selectedPlatforms(value);
+  if (parts.length === 0) return "Choose at least one platform.";
+  if (new Set(parts).size !== parts.length) return "Choose each platform once.";
+  if (!parts.every((part) => isPlatform(part))) return "Choose a platform from the list.";
+  return undefined;
+}
+
 export function validateInquiry(input: {
   kind: string;
   name: string;
@@ -67,6 +84,7 @@ export function validateInquiry(input: {
   budget: string;
   platform: string;
   audienceSize: string;
+  niche: string;
   goals: string;
 }): { ok: true; value: Omit<Lead, "id" | "createdAt"> } | { ok: false; errors: FieldErrors } {
   const errors: FieldErrors = {};
@@ -77,6 +95,7 @@ export function validateInquiry(input: {
   const budget = clean(input.budget);
   const platform = clean(input.platform);
   const audienceSize = clean(input.audienceSize);
+  const niche = clean(input.niche);
   const goals = clean(input.goals);
 
   if (!kind) errors.kind = "Choose brand or creator.";
@@ -96,8 +115,11 @@ export function validateInquiry(input: {
   }
 
   if (kind === "creator") {
-    if (!isPlatform(platform)) errors.platform = "Choose a platform.";
+    const platformError = platformListError(platform);
+    if (platformError) errors.platform = platformError;
     if (!isAudienceSize(audienceSize)) errors.audienceSize = "Choose an audience size.";
+    if (niche.length < 2) errors.niche = "Enter the subject you can teach.";
+    else if (niche.length > 160) errors.niche = "Use a shorter niche.";
   }
 
   if (goals.length < 10) errors.goals = "Tell us what you want, in a sentence or two.";
@@ -115,8 +137,9 @@ export function validateInquiry(input: {
       email,
       company,
       budget: kind === "brand" ? budget : "",
-      platform: kind === "creator" ? platform : "",
+      platform: kind === "creator" ? selectedPlatforms(platform).join(", ") : "",
       audienceSize: kind === "creator" ? audienceSize : "",
+      niche: kind === "creator" ? niche : "",
       goals,
     },
   };

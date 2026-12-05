@@ -88,7 +88,7 @@ async function AdminPanel() {
                 ) : null}
                 {lead.platform ? (
                   <>
-                    <dt>Platform</dt>
+                    <dt>Platforms</dt>
                     <dd>{lead.platform}</dd>
                   </>
                 ) : null}
@@ -96,6 +96,12 @@ async function AdminPanel() {
                   <>
                     <dt>Audience size</dt>
                     <dd>{lead.audienceSize}</dd>
+                  </>
+                ) : null}
+                {lead.niche ? (
+                  <>
+                    <dt>Niche</dt>
+                    <dd>{lead.niche}</dd>
                   </>
                 ) : null}
                 <dt>Goals</dt>

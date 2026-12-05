@@ -56,16 +56,6 @@ export default function AboutPage() {
         rewrite you into a press release. If the brief is a poor fit, we say that before an
         introduction, not after the brand has seen your name.
       </p>
-
-      <aside className="placeholder" aria-label="Placeholder for the founder story">
-        <p className="placeholder-label">Placeholder — replace before you publish</p>
-        <h2>Founder story</h2>
-        <p>
-          Replace this block with the real account of who started the studio, why the work is
-          limited to technology, and how brands and creators should expect to be treated. Do not
-          publish a biography that was not written by the person it describes.
-        </p>
-      </aside>
     </main>
   );
 }

@@ -1,4 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  description:
+    "That page is not on the Brio VANTAGE site. The link may be old, or the address may be mistyped.",
+  robots: { index: false, follow: false },
+};
 
 export default function NotFound() {
   return (

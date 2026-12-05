@@ -21,21 +21,37 @@ function isNodeError(error: unknown): error is NodeJS.ErrnoException {
   return error instanceof Error && "code" in error;
 }
 
-function isLead(value: unknown): value is Lead {
-  if (!value || typeof value !== "object") return false;
+function toLead(value: unknown): Lead | null {
+  if (!value || typeof value !== "object") return null;
   const record = value as Record<string, unknown>;
-  return (
-    typeof record.id === "string" &&
-    typeof record.createdAt === "string" &&
-    (record.kind === "brand" || record.kind === "creator") &&
-    typeof record.name === "string" &&
-    typeof record.email === "string" &&
-    typeof record.company === "string" &&
-    typeof record.budget === "string" &&
-    typeof record.platform === "string" &&
-    typeof record.audienceSize === "string" &&
-    typeof record.goals === "string"
-  );
+  if (
+    typeof record.id !== "string" ||
+    typeof record.createdAt !== "string" ||
+    (record.kind !== "brand" && record.kind !== "creator") ||
+    typeof record.name !== "string" ||
+    typeof record.email !== "string" ||
+    typeof record.company !== "string" ||
+    typeof record.budget !== "string" ||
+    typeof record.platform !== "string" ||
+    typeof record.audienceSize !== "string" ||
+    typeof record.goals !== "string"
+  ) {
+    return null;
+  }
+
+  return {
+    id: record.id,
+    createdAt: record.createdAt,
+    kind: record.kind,
+    name: record.name,
+    email: record.email,
+    company: record.company,
+    budget: record.budget,
+    platform: record.platform,
+    audienceSize: record.audienceSize,
+    niche: typeof record.niche === "string" ? record.niche : "",
+    goals: record.goals,
+  };
 }
 
 async function readAll(): Promise<Lead[]> {
@@ -45,7 +61,10 @@ async function readAll(): Promise<Lead[]> {
     if (!Array.isArray(parsed)) {
       throw new Error("The inquiries file is not a list.");
     }
-    return parsed.filter(isLead);
+    return parsed.flatMap((item) => {
+      const lead = toLead(item);
+      return lead ? [lead] : [];
+    });
   } catch (error) {
     if (isNodeError(error) && error.code === "ENOENT") return [];
     throw error;

@@ -8,6 +8,8 @@ export default function Error({
 }) {
   return (
     <main id="content" tabIndex={-1} className="shell page">
+      <title>This page did not load — Brio VANTAGE</title>
+      <meta name="description" content="This page did not load. Try again." />
       <header className="page-intro">
         <p className="kicker">Error</p>
         <h1>This page did not load.</h1>

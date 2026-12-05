@@ -23,7 +23,7 @@ npm start
 | Variable | Purpose |
 | --- | --- |
 | `ADMIN_PASSWORD` | Password for `/admin`. |
-| `NEXT_PUBLIC_SITE_URL` | Public origin for canonical URLs, the sitemap, and Open Graph. No trailing slash. |
+| `NEXT_PUBLIC_SITE_URL` | Public origin for canonical URLs, the sitemap, and Open Graph. No trailing slash. If unset, production uses `https://briovantage.com` and development uses `http://localhost:3000`. |
 
 Development default, also in `.env.example`:
 
@@ -55,13 +55,14 @@ A second note from the same email within a minute is refused. A hidden field is 
 | Pricing | `app/pricing/page.tsx` |
 | Blog notes | `lib/posts.ts` |
 | Budget ranges, platforms, audience sizes | `lib/options.ts` (the form and the pricing page share this file) |
-| Footer, placeholder email | `components/site-footer.tsx` |
+| Footer | `components/site-footer.tsx` |
+| Privacy | `app/privacy/page.tsx` |
 | Default SEO description | `lib/site.ts` and `app/layout.tsx` |
 
-## Placeholders
+## Facts the site does not invent
 
-- `hello@briovantage.com` is marked in the footer as a placeholder. It is not a monitored inbox, and the form does not send mail there.
-- The founder story on `/about` is an empty block labeled as a placeholder. Replace it with a real account. Do not invent a biography.
+- The site does not publish a contact email. The form does not send mail.
+- The site does not publish a founder biography, a phone number, a postal address, or a registration number.
 - Budget ranges are orientation for the first conversation. They are not prices.
 - The site does not publish client logos, case-study results, or other numbers it does not have.
 

@@ -248,7 +248,7 @@ a {
 .display {
   margin: 0.7rem 0 0;
   font-size: clamp(2.8rem, 7.4vw, 6.5rem);
-  line-height: 0.92;
+  line-height: 1.02;
   letter-spacing: -0.04em;
 }
 
@@ -265,7 +265,7 @@ a {
 mark {
   background: #e8ff47;
   color: #0e1218;
-  padding: 0 0.08em;
+  padding: 0.06em 0.08em 0.04em;
 }
 
 .lede {
@@ -654,6 +654,33 @@ mark {
   accent-color: #0e1218;
 }
 
+.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #0e1218;
+  cursor: pointer;
+}
+
+.checks label:has(input:checked) {
+  background: #e8ff47;
+}
+
+.checks input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #0e1218;
+}
+
 input,
 select,
 textarea {
@@ -752,29 +779,6 @@ textarea[aria-invalid="true"] {
   text-decoration-color: #7c8cff;
 }
 
-.placeholder {
-  margin-top: 2.5rem;
-  padding: 1.35rem 1.25rem 1.5rem;
-  border: 1px dashed #7c8cff;
-}
-
-.placeholder h2 {
-  margin-top: 0.4rem;
-}
-
-.placeholder-label,
-.placeholder-flag {
-  margin: 0;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.placeholder-flag {
-  color: #e8ff47;
-}
-
 .offer-meta {
   display: grid;
   gap: 0.35rem;
@@ -842,10 +846,6 @@ textarea[aria-invalid="true"] {
   margin: 0;
 }
 
-.footer-mail {
-  margin: 0.8rem 0 0.25rem;
-}
-
 .footer-grid nav {
   display: grid;
   gap: 0.35rem;
@@ -858,7 +858,8 @@ textarea[aria-invalid="true"] {
 }
 
 .footer-line {
-  margin: 0;
+  margin: 0.8rem 0 0;
+  max-width: 36rem;
 }
 
 .banner {
@@ -974,10 +975,7 @@ textarea[aria-invalid="true"] {
 
   .footer-grid {
     grid-template-columns: 1.3fr 1fr;
-  }
-
-  .footer-line {
-    grid-column: 1 / -1;
+    align-items: start;
   }
 
   .lead dl {

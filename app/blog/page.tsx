@@ -17,8 +17,8 @@ export default function BlogPage() {
         <p className="kicker">Notes</p>
         <h1>How technical products should be explained.</h1>
         <p className="lede">
-          Studio notes you can edit. They are not case studies, and they do not borrow anyone’s
-          numbers.
+          Notes on briefing, matching, and reporting for technology products. These are not case
+          studies, and they do not use anyone else’s numbers.
         </p>
       </header>
       <ol className="post-list">

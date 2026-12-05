@@ -12,7 +12,7 @@ import { validateInquiry, type SubmitState } from "@/lib/inquiry";
 import { addLead } from "@/lib/leads";
 
 const successMessage =
-  "Received. Your note is stored, and we will reply at the email you entered. This form does not send a confirmation email.";
+  "Your note is stored. We will reply at the email you entered. This form does not send a confirmation email.";
 
 export async function submitLead(
   _previous: SubmitState,
@@ -29,8 +29,12 @@ export async function submitLead(
     email: String(formData.get("email") ?? ""),
     company: String(formData.get("company") ?? ""),
     budget: String(formData.get("budget") ?? ""),
-    platform: String(formData.get("platform") ?? ""),
+    platform: formData
+      .getAll("platform")
+      .map((value) => String(value))
+      .join(", "),
     audienceSize: String(formData.get("audienceSize") ?? ""),
+    niche: String(formData.get("niche") ?? ""),
     goals: String(formData.get("goals") ?? ""),
   });
 
