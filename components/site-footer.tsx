@@ -11,10 +11,11 @@ export function SiteFooter() {
           <p className="footer-line">Influencer marketing for technology companies.</p>
         </div>
         <nav aria-label="Footer">
+          <Link href="/brands">Brands</Link>
+          <Link href="/creators">Creators</Link>
           <Link href="/about">About</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/blog">Blog</Link>
-          <Link href="/#contact">Contact</Link>
           <Link href="/privacy">Privacy</Link>
         </nav>
       </div>

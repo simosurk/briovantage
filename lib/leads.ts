@@ -34,7 +34,10 @@ function toLead(value: unknown): Lead | null {
     typeof record.budget !== "string" ||
     typeof record.platform !== "string" ||
     typeof record.audienceSize !== "string" ||
-    typeof record.goals !== "string"
+    typeof record.goals !== "string" ||
+    (record.niche !== undefined && typeof record.niche !== "string") ||
+    (record.topics !== undefined && typeof record.topics !== "string") ||
+    (record.profileLink !== undefined && typeof record.profileLink !== "string")
   ) {
     return null;
   }
@@ -51,6 +54,8 @@ function toLead(value: unknown): Lead | null {
     audienceSize: record.audienceSize,
     niche: typeof record.niche === "string" ? record.niche : "",
     goals: record.goals,
+    topics: typeof record.topics === "string" ? record.topics : "",
+    profileLink: typeof record.profileLink === "string" ? record.profileLink : "",
   };
 }
 

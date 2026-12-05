@@ -36,6 +36,8 @@ export async function submitLead(
     audienceSize: String(formData.get("audienceSize") ?? ""),
     niche: String(formData.get("niche") ?? ""),
     goals: String(formData.get("goals") ?? ""),
+    topics: String(formData.get("topics") ?? ""),
+    profileLink: String(formData.get("profileLink") ?? ""),
   });
 
   if (!result.ok) {

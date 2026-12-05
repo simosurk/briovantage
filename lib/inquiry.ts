@@ -1,11 +1,6 @@
-import {
-  isAudienceSize,
-  isBudgetRange,
-  isPlatform,
-} from "@/lib/options";
+import { isAudienceSize, isBudgetRange, isPlatform } from "@/lib/options";
 
 export type Audience = "brand" | "creator";
-export type AudienceMode = Audience | "unset";
 
 export type FieldName =
   | "kind"
@@ -16,7 +11,9 @@ export type FieldName =
   | "platform"
   | "audienceSize"
   | "niche"
-  | "goals";
+  | "goals"
+  | "topics"
+  | "profileLink";
 
 export type FieldErrors = Partial<Record<FieldName, string>>;
 
@@ -44,17 +41,21 @@ export type Lead = {
   audienceSize: string;
   niche: string;
   goals: string;
+  topics: string;
+  profileLink: string;
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function audienceMode(value: string | undefined): AudienceMode {
-  if (value === "brand" || value === "creator") return value;
-  return "unset";
-}
-
-export function firstParam(value: string | string[] | undefined) {
-  return Array.isArray(value) ? value[0] : value;
+export function isHttpUrl(value: string) {
+  if (value.length < 8 || value.length > 300) return false;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return false;
+    return url.hostname.includes(".");
+  } catch {
+    return false;
+  }
 }
 
 function clean(value: string) {
@@ -86,6 +87,8 @@ export function validateInquiry(input: {
   audienceSize: string;
   niche: string;
   goals: string;
+  topics: string;
+  profileLink: string;
 }): { ok: true; value: Omit<Lead, "id" | "createdAt"> } | { ok: false; errors: FieldErrors } {
   const errors: FieldErrors = {};
   const kind = input.kind === "brand" || input.kind === "creator" ? input.kind : "";
@@ -97,6 +100,8 @@ export function validateInquiry(input: {
   const audienceSize = clean(input.audienceSize);
   const niche = clean(input.niche);
   const goals = clean(input.goals);
+  const topics = clean(input.topics);
+  const profileLink = clean(input.profileLink);
 
   if (!kind) errors.kind = "Choose brand or creator.";
   if (name.length < 2) errors.name = "Enter your name.";
@@ -110,20 +115,18 @@ export function validateInquiry(input: {
     if (company.length < 2) errors.company = "Enter the company name.";
     else if (company.length > 160) errors.company = "Use a shorter company name.";
     if (!isBudgetRange(budget)) errors.budget = "Choose a budget range.";
-  } else if (company.length > 160) {
-    errors.company = "Use a shorter company name.";
+    if (goals.length < 10) errors.goals = "Tell us what you want, in a sentence or two.";
+    else if (goals.length > 4000) errors.goals = "Shorten this to under 4,000 characters.";
   }
 
   if (kind === "creator") {
     const platformError = platformListError(platform);
     if (platformError) errors.platform = platformError;
     if (!isAudienceSize(audienceSize)) errors.audienceSize = "Choose an audience size.";
-    if (niche.length < 2) errors.niche = "Enter the subject you can teach.";
-    else if (niche.length > 160) errors.niche = "Use a shorter niche.";
+    if (topics.length < 10) errors.topics = "Name the topics you can explain.";
+    else if (topics.length > 4000) errors.topics = "Shorten this to under 4,000 characters.";
+    if (!isHttpUrl(profileLink)) errors.profileLink = "Enter a link to your profile or channel.";
   }
-
-  if (goals.length < 10) errors.goals = "Tell us what you want, in a sentence or two.";
-  else if (goals.length > 4000) errors.goals = "Shorten this to under 4,000 characters.";
 
   if (Object.keys(errors).length > 0 || !kind) {
     return { ok: false, errors };
@@ -135,12 +138,14 @@ export function validateInquiry(input: {
       kind,
       name,
       email,
-      company,
+      company: kind === "brand" ? company : "",
       budget: kind === "brand" ? budget : "",
       platform: kind === "creator" ? selectedPlatforms(platform).join(", ") : "",
       audienceSize: kind === "creator" ? audienceSize : "",
-      niche: kind === "creator" ? niche : "",
-      goals,
+      niche: kind === "creator" && niche.length <= 160 ? niche : "",
+      goals: kind === "brand" ? goals : "",
+      topics: kind === "creator" ? topics : "",
+      profileLink: kind === "creator" ? profileLink : "",
     },
   };
 }

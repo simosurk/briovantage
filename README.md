@@ -37,7 +37,7 @@ If `ADMIN_PASSWORD` is unset, `/admin` explains that and will not accept a login
 
 ## Inquiries
 
-The form on the home page stores submissions in `data/leads.json`. That file is gitignored. It is a JSON list on this machine, not a CRM, and the form does not send email.
+The forms on `/brands` and `/creators` store submissions in `data/leads.json`. That file is gitignored. It is a JSON list on this machine, not a CRM, and the forms do not send email.
 
 `/admin` lists those notes after the password check. The session cookie is httpOnly and lasts 12 hours.
 
@@ -50,7 +50,9 @@ A second note from the same email within a minute is refused. A hidden field is 
 | What | Where |
 | --- | --- |
 | Home sections | `components/home-sections.tsx` |
-| Inquiry form, privacy line, success text | `components/lead-form.tsx` and `app/actions.ts` |
+| Brand page | `app/brands/page.tsx` |
+| Creator page | `app/creators/page.tsx` |
+| Inquiry forms, privacy line, success text | `components/lead-form.tsx` and `app/actions.ts` |
 | About | `app/about/page.tsx` |
 | Pricing | `app/pricing/page.tsx` |
 | Blog notes | `lib/posts.ts` |
@@ -61,8 +63,8 @@ A second note from the same email within a minute is refused. A hidden field is 
 
 ## Facts the site does not invent
 
-- The site does not publish a contact email. The form does not send mail.
-- The site does not publish a founder biography, a phone number, a postal address, or a registration number.
+- The site does not publish a contact email. The forms do not send mail.
+- The site does not publish a founder biography, a phone number, a postal address, or a registration number. The photograph on the about page is a scene, not a portrait of a named person.
 - Budget ranges are orientation for the first conversation. They are not prices.
 - The site does not publish client logos, case-study results, or other numbers it does not have.
 

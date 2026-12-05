@@ -19,8 +19,6 @@ const nodes = [
 export function MatchDiagram() {
   return (
     <figure className="schematic">
-      <span className="tick tick-bl" aria-hidden="true" />
-      <span className="tick tick-br" aria-hidden="true" />
       <p className="schematic-label">The match</p>
       <ol className="diagram-list">
         {nodes.map((node) => (

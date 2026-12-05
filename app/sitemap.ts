@@ -4,9 +4,11 @@ import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = siteUrl();
-  const updated = new Date("2026-12-02T00:00:00.000Z");
+  const updated = new Date("2026-12-05T00:00:00.000Z");
   const routes = [
     "",
+    "/brands",
+    "/creators",
     "/about",
     "/pricing",
     "/blog",

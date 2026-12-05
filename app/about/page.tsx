@@ -1,3 +1,4 @@
+import { SectionPhoto } from "@/components/section-photo";
 import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -56,6 +57,13 @@ export default function AboutPage() {
         rewrite you into a press release. If the brief is a poor fit, we say that before an
         introduction, not after the brand has seen your name.
       </p>
+      <SectionPhoto
+        src="/photos/about-workspace.webp"
+        alt="A man stands in a quiet room beside a wood table and a tall window."
+        width={864}
+        height={1152}
+        frame="closing"
+      />
     </main>
   );
 }

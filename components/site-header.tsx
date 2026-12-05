@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 
 const links = [
+  { href: "/brands", label: "Brands" },
+  { href: "/creators", label: "Creators" },
   { href: "/about", label: "About" },
   { href: "/pricing", label: "Pricing" },
   { href: "/blog", label: "Blog" },
@@ -39,10 +41,10 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          <Link href="/?audience=creator#contact" className="nav-link header-join">
+          <Link href="/creators" className="nav-link header-join">
             Join the network
           </Link>
-          <Link href="/?audience=brand#contact" className="btn btn-signal btn-compact">
+          <Link href="/brands" className="btn btn-signal btn-compact">
             Book a call
           </Link>
           <button
@@ -60,17 +62,11 @@ export function SiteHeader() {
       {open ? (
         <div className="shell mobile-panel" id={menuId}>
           <nav aria-label="Mobile">
-            <Link href="/?audience=brand#contact" onClick={() => setOpen(false)}>
+            <Link href="/brands" onClick={() => setOpen(false)}>
               Book a call
             </Link>
-            <Link href="/?audience=creator#contact" onClick={() => setOpen(false)}>
+            <Link href="/creators" onClick={() => setOpen(false)}>
               Join the network
-            </Link>
-            <Link href="/?audience=brand#for-brands" onClick={() => setOpen(false)}>
-              For brands
-            </Link>
-            <Link href="/?audience=creator#for-creators" onClick={() => setOpen(false)}>
-              For creators
             </Link>
             {links.map((link) => (
               <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>

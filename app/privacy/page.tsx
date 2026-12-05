@@ -69,9 +69,13 @@ export default function PrivacyPage() {
 
       <h2>How to reach the studio</h2>
       <p>
-        Use the{" "}
-        <Link href="/#contact" className="text-link">
+        Brands use the{" "}
+        <Link href="/brands#book" className="text-link">
           inquiry form
+        </Link>
+        . Creators use the{" "}
+        <Link href="/creators#apply" className="text-link">
+          application form
         </Link>
         . This site does not publish a monitored email address.
       </p>

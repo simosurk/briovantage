@@ -4,7 +4,7 @@ import { logout } from "@/app/actions";
 import { LoginForm } from "@/components/login-form";
 import { ADMIN_COOKIE, DEV_ADMIN_PASSWORD, sessionIsValid } from "@/lib/auth";
 import { formatStamp } from "@/lib/format";
-import type { Lead } from "@/lib/inquiry";
+import { isHttpUrl, type Lead } from "@/lib/inquiry";
 import { listLeads } from "@/lib/leads";
 import type { Metadata } from "next";
 
@@ -104,8 +104,32 @@ async function AdminPanel() {
                     <dd>{lead.niche}</dd>
                   </>
                 ) : null}
-                <dt>Goals</dt>
-                <dd>{lead.goals}</dd>
+                {lead.topics ? (
+                  <>
+                    <dt>Topics</dt>
+                    <dd>{lead.topics}</dd>
+                  </>
+                ) : null}
+                {lead.profileLink ? (
+                  <>
+                    <dt>Profile</dt>
+                    <dd>
+                      {isHttpUrl(lead.profileLink) ? (
+                        <a href={lead.profileLink} className="text-link">
+                          {lead.profileLink}
+                        </a>
+                      ) : (
+                        lead.profileLink
+                      )}
+                    </dd>
+                  </>
+                ) : null}
+                {lead.goals ? (
+                  <>
+                    <dt>Goals</dt>
+                    <dd>{lead.goals}</dd>
+                  </>
+                ) : null}
               </dl>
             </article>
           ))}
