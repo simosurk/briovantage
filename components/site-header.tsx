@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
+import { BrandMark } from "@/components/brand-mark";
 
 const links = [
   { href: "/brands", label: "Brands" },
@@ -28,8 +29,11 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="shell header-bar">
         <Link href="/" className="logo" aria-label="Brio VANTAGE, home">
-          <span className="logo-brio">Brio</span>
-          <span className="logo-vantage">VANTAGE</span>
+          <BrandMark />
+          <span className="logo-wordmark">
+            <span className="logo-brio">Brio</span>
+            <span className="logo-vantage">VANTAGE</span>
+          </span>
         </Link>
 
         <nav className="desktop-nav" aria-label="Primary">

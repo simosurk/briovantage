@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
 
 export function SiteFooter() {
   return (
@@ -6,7 +7,11 @@ export function SiteFooter() {
       <div className="shell footer-grid">
         <div>
           <p className="footer-name">
-            <span className="logo-brio">Brio</span> <span className="logo-vantage">VANTAGE</span>
+            <BrandMark />
+            <span className="logo-wordmark">
+              <span className="logo-brio">Brio</span>
+              <span className="logo-vantage">VANTAGE</span>
+            </span>
           </p>
           <p className="footer-line">Influencer marketing for technology companies.</p>
         </div>

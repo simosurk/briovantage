@@ -109,9 +109,23 @@ a {
 
 .logo {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  gap: 0.55rem;
   text-decoration: none;
   color: #0e1218;
+  white-space: nowrap;
+}
+
+.logo-mark {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+}
+
+.logo-wordmark {
+  display: inline-flex;
+  align-items: baseline;
 }
 
 .logo-brio {
@@ -961,6 +975,9 @@ textarea[aria-invalid="true"] {
 
 .footer-name {
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
 }
 
 .footer-grid nav {
