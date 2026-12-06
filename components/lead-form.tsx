@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useActionState, useEffect, useId, useState, type ReactNode } from "react";
-import { submitLead } from "@/app/actions";
+import { submitBrand, submitCreator, submitInquiry } from "@/app/actions";
 import {
   idleSubmitState,
   type Audience,
-  type AudienceMode,
   type FieldName,
 } from "@/lib/inquiry";
 import { AUDIENCE_SIZES, BUDGET_RANGES, PLATFORMS } from "@/lib/options";
@@ -18,50 +17,60 @@ const fieldOrder: FieldName[] = [
   "email",
   "company",
   "budget",
+  "goals",
   "platform",
   "audienceSize",
-  "niche",
-  "goals",
+  "topics",
+  "profileUrl",
 ];
 
-export function LeadForm({ mode }: { mode: AudienceMode }) {
+export function LeadForm({
+  initial,
+  locked,
+  source,
+}: {
+  initial: Audience;
+  locked: boolean;
+  source: string;
+}) {
   const [nonce, setNonce] = useState(0);
   return (
     <LeadFormFields
       key={nonce}
-      mode={mode}
+      initial={initial}
+      locked={locked}
+      source={source}
       onAnother={() => setNonce((value) => value + 1)}
     />
   );
 }
 
 function LeadFormFields({
-  mode,
+  initial,
+  locked,
+  source,
   onAnother,
 }: {
-  mode: AudienceMode;
+  initial: Audience;
+  locked: boolean;
+  source: string;
   onAnother: () => void;
 }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [state, formAction, pending] = useActionState(submitLead, idleSubmitState);
-  const [kind, setKind] = useState<Audience>(mode === "creator" ? "creator" : "brand");
-  const [seenMode, setSeenMode] = useState(mode);
+  const action = locked ? (initial === "creator" ? submitCreator : submitBrand) : submitInquiry;
+  const [state, formAction, pending] = useActionState(action, idleSubmitState);
+  const [kind, setKind] = useState<Audience>(initial);
   const errorSummaryId = useId();
-
-  if (seenMode !== mode) {
-    setSeenMode(mode);
-    if (mode === "brand" || mode === "creator") setKind(mode);
-  }
 
   useEffect(() => {
     const key = fieldOrder.find((name) => state.errors[name]);
     if (!key) return;
-    const elementId = key === "niche" ? "creator-niche" : key;
-    document.getElementById(elementId)?.focus();
+    document.getElementById(key)?.focus();
   }, [state]);
 
   function choose(next: Audience) {
+    if (locked) return;
     setKind(next);
     const params = new URLSearchParams(window.location.search);
     if (params.get("audience") === next) return;
@@ -83,6 +92,7 @@ function LeadFormFields({
 
   return (
     <form action={formAction} className="inquiry" noValidate aria-busy={pending}>
+      <input type="hidden" name="source" value={source} />
       <div className="hp" aria-hidden="true">
         <label>
           Company website
@@ -90,37 +100,39 @@ function LeadFormFields({
         </label>
       </div>
 
-      <fieldset className="choice-set">
-        <legend>I am</legend>
-        <div className="choice">
-          <label>
-            <input
-              id="kind"
-              type="radio"
-              name="kind"
-              value="brand"
-              checked={kind === "brand"}
-              onChange={() => choose("brand")}
-            />
-            I’m a brand
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="kind"
-              value="creator"
-              checked={kind === "creator"}
-              onChange={() => choose("creator")}
-            />
-            I’m a creator
-          </label>
-        </div>
-        {state.errors.kind ? (
-          <p className="field-error" role="alert">
-            {state.errors.kind}
-          </p>
-        ) : null}
-      </fieldset>
+      {locked ? null : (
+        <fieldset className="choice-set">
+          <legend>I am</legend>
+          <div className="choice">
+            <label>
+              <input
+                id="kind"
+                type="radio"
+                name="kind"
+                value="brand"
+                checked={kind === "brand"}
+                onChange={() => choose("brand")}
+              />
+              I’m a brand
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="kind"
+                value="creator"
+                checked={kind === "creator"}
+                onChange={() => choose("creator")}
+              />
+              I’m a creator
+            </label>
+          </div>
+          {state.errors.kind ? (
+            <p className="field-error" role="alert">
+              {state.errors.kind}
+            </p>
+          ) : null}
+        </fieldset>
+      )}
 
       <Field
         id="name"
@@ -196,56 +208,47 @@ function LeadFormFields({
               ))}
             </select>
           </Field>
+          <Field
+            id="goals"
+            label="Goals"
+            required
+            error={state.errors.goals}
+            hint="What you sell, and what a useful next step would be."
+          >
+            <textarea
+              id="goals"
+              name="goals"
+              required
+              minLength={10}
+              maxLength={4000}
+              rows={5}
+              aria-invalid={state.errors.goals ? true : undefined}
+              aria-describedby={state.errors.goals ? "goals-error" : "goals-hint"}
+            />
+          </Field>
         </fieldset>
       ) : (
         <fieldset className="mode-fields">
           <legend>Creator details</legend>
-          <Field
-            id="company"
-            label="Company"
-            error={state.errors.company}
-            hint="Optional. Add one if you publish under a studio or newsletter name."
-          >
-            <input
-              id="company"
-              name="company"
-              type="text"
-              autoComplete="organization"
-              maxLength={160}
-              aria-invalid={state.errors.company ? true : undefined}
-              aria-describedby={state.errors.company ? "company-error" : "company-hint"}
-            />
-          </Field>
-          <fieldset
-            className="field"
-            id="platform"
-            tabIndex={-1}
-            aria-invalid={state.errors.platform ? true : undefined}
-            aria-describedby={
-              state.errors.platform ? "platform-hint platform-error" : "platform-hint"
-            }
-          >
-            <legend className="label-row">
-              <span>Platforms</span>
-              <span className="req">Required</span>
-            </legend>
-            <div className="checks">
+          <Field id="platform" label="Platform" required error={state.errors.platform}>
+            <select
+              id="platform"
+              name="platform"
+              required
+              defaultValue=""
+              aria-invalid={state.errors.platform ? true : undefined}
+              aria-describedby={state.errors.platform ? "platform-error" : undefined}
+            >
+              <option value="" disabled>
+                Select a platform
+              </option>
               {PLATFORMS.map((platform) => (
-                <label key={platform}>
-                  <input type="checkbox" name="platform" value={platform} />
+                <option key={platform} value={platform}>
                   {platform}
-                </label>
+                </option>
               ))}
-            </div>
-            <span className="hint" id="platform-hint">
-              Select every platform where you explain technology.
-            </span>
-            {state.errors.platform ? (
-              <span className="field-error" id="platform-error" role="alert">
-                {state.errors.platform}
-              </span>
-            ) : null}
-          </fieldset>
+            </select>
+          </Field>
           <Field
             id="audienceSize"
             label="Audience size"
@@ -274,48 +277,42 @@ function LeadFormFields({
             </select>
           </Field>
           <Field
-            id="creator-niche"
-            label="Niche"
+            id="topics"
+            label="Topics"
             required
-            error={state.errors.niche}
-            hint="The technology subject you can teach."
+            error={state.errors.topics}
+            hint="The technology subjects you can teach."
           >
-            <input
-              id="creator-niche"
-              name="niche"
-              type="text"
+            <textarea
+              id="topics"
+              name="topics"
               required
               minLength={2}
-              maxLength={160}
-              aria-invalid={state.errors.niche ? true : undefined}
-              aria-describedby={state.errors.niche ? "creator-niche-error" : "creator-niche-hint"}
+              maxLength={2000}
+              rows={4}
+              aria-invalid={state.errors.topics ? true : undefined}
+              aria-describedby={state.errors.topics ? "topics-error" : "topics-hint"}
+            />
+          </Field>
+          <Field
+            id="profileUrl"
+            label="Profile link"
+            error={state.errors.profileUrl}
+            hint="Optional. A link to your channel, newsletter, or profile."
+          >
+            <input
+              id="profileUrl"
+              name="profileUrl"
+              type="url"
+              inputMode="url"
+              maxLength={500}
+              placeholder="https://"
+              aria-invalid={state.errors.profileUrl ? true : undefined}
+              aria-describedby={state.errors.profileUrl ? "profileUrl-error" : "profileUrl-hint"}
             />
           </Field>
         </fieldset>
       )}
-
-      <Field
-        id="goals"
-        label="Goals"
-        required
-        error={state.errors.goals}
-        hint={
-          kind === "creator"
-            ? "What a useful next step would be."
-            : "What you sell, and what a useful next step would be."
-        }
-      >
-        <textarea
-          id="goals"
-          name="goals"
-          required
-          minLength={10}
-          maxLength={4000}
-          rows={5}
-          aria-invalid={state.errors.goals ? true : undefined}
-          aria-describedby={state.errors.goals ? "goals-error" : "goals-hint"}
-        />
-      </Field>
 
       {state.status === "error" && state.message ? (
         <p className="field-error form-error" id={errorSummaryId} role="alert">
@@ -324,7 +321,7 @@ function LeadFormFields({
       ) : null}
 
       <p className="privacy" id="privacy-note">
-        We store this note on the studio’s server so we can reply. We do not email it anywhere,
+        We store this note in the studio database so we can reply. We do not email it anywhere,
         and we do not add you to a mailing list. Do not include secrets or customer data.{" "}
         <Link href="/privacy" className="text-link">
           Privacy

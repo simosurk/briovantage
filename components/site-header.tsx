@@ -39,10 +39,10 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          <Link href="/?audience=creator#contact" className="nav-link header-join">
+          <Link href="/creators" className="nav-link header-join">
             Join the network
           </Link>
-          <Link href="/?audience=brand#contact" className="btn btn-signal btn-compact">
+          <Link href="/brands" className="btn btn-signal btn-compact">
             Book a call
           </Link>
           <button
@@ -60,10 +60,10 @@ export function SiteHeader() {
       {open ? (
         <div className="shell mobile-panel" id={menuId}>
           <nav aria-label="Mobile">
-            <Link href="/?audience=brand#contact" onClick={() => setOpen(false)}>
+            <Link href="/brands" onClick={() => setOpen(false)}>
               Book a call
             </Link>
-            <Link href="/?audience=creator#contact" onClick={() => setOpen(false)}>
+            <Link href="/creators" onClick={() => setOpen(false)}>
               Join the network
             </Link>
             <Link href="/?audience=brand#for-brands" onClick={() => setOpen(false)}>

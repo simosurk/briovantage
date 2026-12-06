@@ -34,9 +34,8 @@ yarn-error.log*
 .env*
 !.env.example
 
-# inquiry store
-/data/*.json
-/data/*.tmp
+# local database
+/data/
 
 # vercel
 .vercel

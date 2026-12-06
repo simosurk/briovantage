@@ -1,9 +1,15 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 export const ADMIN_COOKIE = "vantage_admin";
-export const DEV_ADMIN_PASSWORD = "vantage-dev";
 
 const MAX_AGE_SECONDS = 60 * 60 * 12;
+
+export function adminCredentials() {
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase() ?? "";
+  const password = process.env.ADMIN_PASSWORD ?? "";
+  if (!email || !password) return null;
+  return { email, password };
+}
 
 export function passwordsMatch(input: string, expected: string) {
   const left = createHash("sha256").update(input).digest();
@@ -11,15 +17,15 @@ export function passwordsMatch(input: string, expected: string) {
   return timingSafeEqual(left, right);
 }
 
-export function createSessionToken(secret: string) {
+export function createSessionToken(email: string, secret: string) {
   const exp = Math.floor(Date.now() / 1000) + MAX_AGE_SECONDS;
-  const payload = Buffer.from(JSON.stringify({ exp }), "utf8").toString("base64url");
+  const payload = Buffer.from(JSON.stringify({ exp, email }), "utf8").toString("base64url");
   const signature = createHmac("sha256", secret).update(payload).digest("base64url");
   return `${payload}.${signature}`;
 }
 
-export function sessionIsValid(token: string | undefined, secret: string) {
-  if (!token || !secret) return false;
+export function sessionIsValid(token: string | undefined, email: string, secret: string) {
+  if (!token || !email || !secret) return false;
   const [payload, signature] = token.split(".");
   if (!payload || !signature) return false;
 
@@ -31,9 +37,13 @@ export function sessionIsValid(token: string | undefined, secret: string) {
 
   try {
     const parsed: unknown = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    if (!parsed || typeof parsed !== "object" || !("exp" in parsed)) return false;
-    const exp = (parsed as { exp?: unknown }).exp;
-    return typeof exp === "number" && exp > Math.floor(Date.now() / 1000);
+    if (!parsed || typeof parsed !== "object") return false;
+    const record = parsed as { exp?: unknown; email?: unknown };
+    return (
+      typeof record.exp === "number" &&
+      record.exp > Math.floor(Date.now() / 1000) &&
+      record.email === email
+    );
   } catch {
     return false;
   }

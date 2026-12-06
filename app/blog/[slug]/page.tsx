@@ -83,7 +83,7 @@ export default async function ArticlePage({
             {item.title}
           </Link>
         ))}
-        <Link href="/?audience=brand#contact" className="text-link">
+        <Link href="/brands" className="text-link">
           Book a call
         </Link>
       </div>

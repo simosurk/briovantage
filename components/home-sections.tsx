@@ -60,10 +60,10 @@ export function HomeSections() {
               into campaigns people trust.
             </p>
             <div className="cta-row">
-              <Link href="/?audience=brand#contact" className="btn btn-signal">
+              <Link href="/brands" className="btn btn-signal">
                 Book a call
               </Link>
-              <Link href="/?audience=creator#contact" className="btn btn-ghost">
+              <Link href="/creators" className="btn btn-ghost">
                 Join the network
               </Link>
             </div>
@@ -158,7 +158,7 @@ export function HomeSections() {
               Tell us the product and who has to understand it. We reply with a time to talk, then
               a written proposal. The budget is scoped after discovery, not from a rate card.
             </p>
-            <Link href="/?audience=brand#contact" className="btn btn-signal">
+            <Link href="/brands" className="btn btn-signal">
               Book a call
             </Link>
           </div>
@@ -172,7 +172,7 @@ export function HomeSections() {
               newsletter. Tell us your platforms and the subjects you can teach. We review the fit
               before we introduce you to a brand.
             </p>
-            <Link href="/?audience=creator#contact" className="btn btn-ink">
+            <Link href="/creators" className="btn btn-ink">
               Join the network
             </Link>
           </div>

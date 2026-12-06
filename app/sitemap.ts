@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing",
     "/blog",
     "/privacy",
+    "/brands",
+    "/creators",
     ...posts.map((post) => `/blog/${post.slug}`),
   ];
   return routes.map((route) => ({

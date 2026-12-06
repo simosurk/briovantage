@@ -8,5 +8,7 @@ export async function ContactGate({
 }) {
   const search = await searchParams;
   const mode = audienceMode(firstParam(search.audience));
-  return <LeadForm mode={mode} />;
+  return (
+    <LeadForm initial={mode === "creator" ? "creator" : "brand"} locked={false} source="/" />
+  );
 }

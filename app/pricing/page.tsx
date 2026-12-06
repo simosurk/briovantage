@@ -23,7 +23,7 @@ const offers = [
       "Briefing, review, and publishing for the agreed pieces",
       "A close-out report of what shipped and what happened next",
     ],
-    href: "/?audience=brand#contact",
+    href: "/brands",
     cta: "Book a call",
   },
   {
@@ -39,7 +39,7 @@ const offers = [
       "Reporting on a cadence set after discovery",
       "A written scope, revisited when the product line changes",
     ],
-    href: "/?audience=brand#contact",
+    href: "/brands",
     cta: "Book a call",
   },
   {
@@ -55,7 +55,7 @@ const offers = [
       "There is no fee to apply, and no public rate for joining",
       "Commercial terms are agreed per campaign, with you",
     ],
-    href: "/?audience=creator#contact",
+    href: "/creators",
     cta: "Join the network",
   },
 ];

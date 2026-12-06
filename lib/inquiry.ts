@@ -1,8 +1,5 @@
-import {
-  isAudienceSize,
-  isBudgetRange,
-  isPlatform,
-} from "@/lib/options";
+import { isAudienceSize, isBudgetRange, isPlatform } from "@/lib/options";
+import type { BrandDraft, CreatorDraft } from "@/lib/outreach";
 
 export type Audience = "brand" | "creator";
 export type AudienceMode = Audience | "unset";
@@ -13,10 +10,11 @@ export type FieldName =
   | "email"
   | "company"
   | "budget"
+  | "goals"
   | "platform"
   | "audienceSize"
-  | "niche"
-  | "goals";
+  | "topics"
+  | "profileUrl";
 
 export type FieldErrors = Partial<Record<FieldName, string>>;
 
@@ -32,21 +30,8 @@ export const idleSubmitState: SubmitState = {
   errors: {},
 };
 
-export type Lead = {
-  id: string;
-  createdAt: string;
-  kind: Audience;
-  name: string;
-  email: string;
-  company: string;
-  budget: string;
-  platform: string;
-  audienceSize: string;
-  niche: string;
-  goals: string;
-};
-
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SOURCES = new Set(["/", "/brands", "/creators"]);
 
 export function audienceMode(value: string | undefined): AudienceMode {
   if (value === "brand" || value === "creator") return value;
@@ -57,90 +42,114 @@ export function firstParam(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
 
-function clean(value: string) {
+export function clean(value: string) {
   return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim();
 }
 
-function selectedPlatforms(value: string) {
-  return value
-    .split(",")
-    .map((part) => part.trim())
-    .filter(Boolean);
+export function sourceFromForm(value: string) {
+  const source = clean(value);
+  return SOURCES.has(source) ? source : "unknown";
 }
 
-function platformListError(value: string) {
-  const parts = selectedPlatforms(value);
-  if (parts.length === 0) return "Choose at least one platform.";
-  if (new Set(parts).size !== parts.length) return "Choose each platform once.";
-  if (!parts.every((part) => isPlatform(part))) return "Choose a platform from the list.";
+function nameError(name: string) {
+  if (name.length < 2) return "Enter your name.";
+  if (name.length > 120) return "Use a shorter name.";
   return undefined;
 }
 
-export function validateInquiry(input: {
-  kind: string;
+function emailError(email: string) {
+  if (!EMAIL.test(email) || email.length > 200) return "Enter a valid email address.";
+  return undefined;
+}
+
+export function validateBrand(input: {
   name: string;
   email: string;
   company: string;
   budget: string;
-  platform: string;
-  audienceSize: string;
-  niche: string;
   goals: string;
-}): { ok: true; value: Omit<Lead, "id" | "createdAt"> } | { ok: false; errors: FieldErrors } {
+  source: string;
+}): { ok: true; value: BrandDraft } | { ok: false; errors: FieldErrors } {
   const errors: FieldErrors = {};
-  const kind = input.kind === "brand" || input.kind === "creator" ? input.kind : "";
   const name = clean(input.name);
   const email = clean(input.email);
   const company = clean(input.company);
   const budget = clean(input.budget);
-  const platform = clean(input.platform);
-  const audienceSize = clean(input.audienceSize);
-  const niche = clean(input.niche);
   const goals = clean(input.goals);
 
-  if (!kind) errors.kind = "Choose brand or creator.";
-  if (name.length < 2) errors.name = "Enter your name.";
-  else if (name.length > 120) errors.name = "Use a shorter name.";
-
-  if (!EMAIL.test(email) || email.length > 200) {
-    errors.email = "Enter a valid email address.";
-  }
-
-  if (kind === "brand") {
-    if (company.length < 2) errors.company = "Enter the company name.";
-    else if (company.length > 160) errors.company = "Use a shorter company name.";
-    if (!isBudgetRange(budget)) errors.budget = "Choose a budget range.";
-  } else if (company.length > 160) {
-    errors.company = "Use a shorter company name.";
-  }
-
-  if (kind === "creator") {
-    const platformError = platformListError(platform);
-    if (platformError) errors.platform = platformError;
-    if (!isAudienceSize(audienceSize)) errors.audienceSize = "Choose an audience size.";
-    if (niche.length < 2) errors.niche = "Enter the subject you can teach.";
-    else if (niche.length > 160) errors.niche = "Use a shorter niche.";
-  }
-
+  const nameMessage = nameError(name);
+  if (nameMessage) errors.name = nameMessage;
+  const emailMessage = emailError(email);
+  if (emailMessage) errors.email = emailMessage;
+  if (company.length < 2) errors.company = "Enter the company name.";
+  else if (company.length > 160) errors.company = "Use a shorter company name.";
+  if (!isBudgetRange(budget)) errors.budget = "Choose a budget range.";
   if (goals.length < 10) errors.goals = "Tell us what you want, in a sentence or two.";
   else if (goals.length > 4000) errors.goals = "Shorten this to under 4,000 characters.";
 
-  if (Object.keys(errors).length > 0 || !kind) {
-    return { ok: false, errors };
-  }
-
+  if (Object.keys(errors).length > 0) return { ok: false, errors };
   return {
     ok: true,
     value: {
-      kind,
       name,
       email,
       company,
-      budget: kind === "brand" ? budget : "",
-      platform: kind === "creator" ? selectedPlatforms(platform).join(", ") : "",
-      audienceSize: kind === "creator" ? audienceSize : "",
-      niche: kind === "creator" ? niche : "",
+      budget,
       goals,
+      source: sourceFromForm(input.source),
+    },
+  };
+}
+
+export function validateCreator(input: {
+  name: string;
+  email: string;
+  platform: string;
+  audienceSize: string;
+  topics: string;
+  profileUrl: string;
+  source: string;
+}): { ok: true; value: CreatorDraft } | { ok: false; errors: FieldErrors } {
+  const errors: FieldErrors = {};
+  const name = clean(input.name);
+  const email = clean(input.email);
+  const platform = clean(input.platform);
+  const audienceSize = clean(input.audienceSize);
+  const topics = clean(input.topics);
+  const profileUrl = clean(input.profileUrl);
+
+  const nameMessage = nameError(name);
+  if (nameMessage) errors.name = nameMessage;
+  const emailMessage = emailError(email);
+  if (emailMessage) errors.email = emailMessage;
+  if (!isPlatform(platform)) errors.platform = "Choose a platform.";
+  if (!isAudienceSize(audienceSize)) errors.audienceSize = "Choose an audience size.";
+  if (topics.length < 2) errors.topics = "Enter the subjects you can teach.";
+  else if (topics.length > 2000) errors.topics = "Shorten this to under 2,000 characters.";
+  if (profileUrl) {
+    try {
+      const url = new URL(profileUrl);
+      if (url.protocol !== "http:" && url.protocol !== "https:") {
+        errors.profileUrl = "Enter a profile link starting with http:// or https://.";
+      } else if (profileUrl.length > 500) {
+        errors.profileUrl = "Use a shorter profile link.";
+      }
+    } catch {
+      errors.profileUrl = "Enter a profile link starting with http:// or https://.";
+    }
+  }
+
+  if (Object.keys(errors).length > 0) return { ok: false, errors };
+  return {
+    ok: true,
+    value: {
+      name,
+      email,
+      platform,
+      audienceSize,
+      topics,
+      profileUrl,
+      source: sourceFromForm(input.source),
     },
   };
 }
