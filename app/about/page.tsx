@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SectionPhoto } from "@/components/section-photo";
 import { pageMeta } from "@/lib/site";
 
@@ -42,8 +43,10 @@ export default function AboutPage() {
       </p>
       <p>
         We would rather decline a brief than staff it with someone who cannot explain the thing.
-        Budgets are scoped after that discovery. We do not sell a rate card, and we do not treat
-        a view count as the result.
+        Campaign plans are listed on the{" "}
+        <Link href="/pricing" className="text-link">
+          pricing page
+        </Link>. We still start with discovery, and we do not treat a view count as the result.
       </p>
 
       <h2>How we work with creators</h2>

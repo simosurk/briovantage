@@ -1,4 +1,4 @@
-/** Shared orientation values. The inquiry form and the pricing page both read these. */
+/** Shared orientation values. The inquiry form reads these. */
 
 export const BUDGET_RANGES = [
   "Under $10,000",

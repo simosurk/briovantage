@@ -1,113 +1,121 @@
 import Link from "next/link";
-import { BUDGET_RANGES } from "@/lib/options";
 import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Pricing",
   description:
-    "Campaign sprints, retainers, and the creator network. Budgets are scoped after discovery. The ranges shown are orientation, not a rate card.",
+    "Starter, Professional, and Enterprise campaign plans. All plans include strategy, matching, and reporting.",
   path: "/pricing",
 });
 
-const offers = [
+const plans = [
   {
-    id: "sprint",
-    eyebrow: "Project",
-    name: "Campaign sprint",
-    line: "One launch, one product story, or one test of a channel.",
-    for: "Brands that need a bounded piece of work before they commit to a longer program.",
-    included: [
-      "Discovery on the product, the buyer, and the claims you can defend",
-      "A written strategy: the argument, the channels, and the creator profile",
-      "A shortlist and outreach",
-      "Briefing, review, and publishing for the agreed pieces",
-      "A close-out report of what shipped and what happened next",
+    id: "starter",
+    name: "Starter",
+    price: "$2,500",
+    period: "/campaign",
+    featured: false,
+    features: [
+      "Up to 3 micro-influencers (10k–50k followers)",
+      "Campaign strategy and planning",
+      "Influencer sourcing and vetting",
+      "Contract negotiation",
+      "Basic performance reporting",
+      "Email support",
     ],
-    href: "/brands",
-    cta: "Book a call",
   },
   {
-    id: "retainer",
-    eyebrow: "Ongoing",
-    name: "Retainer",
-    line: "Support for a product line that has to be explained more than once.",
-    for: "Teams with a roadmap, not a single announcement.",
-    included: [
-      "A shared backlog of campaigns tied to the roadmap",
-      "Recurring creator matching",
-      "Campaign management across the agreed period",
-      "Reporting on a cadence set after discovery",
-      "A written scope, revisited when the product line changes",
+    id: "professional",
+    name: "Professional",
+    price: "$7,500",
+    period: "/campaign",
+    featured: true,
+    features: [
+      "Up to 8 influencers (mix of micro and mid-tier)",
+      "Comprehensive campaign strategy",
+      "Advanced influencer matching",
+      "Content review and approval",
+      "Detailed analytics dashboard",
+      "Monthly performance reports",
+      "Dedicated account manager",
+      "Priority support",
     ],
-    href: "/brands",
-    cta: "Book a call",
   },
   {
-    id: "network",
-    eyebrow: "Creators",
-    name: "Creator network",
-    line: "How joining works. There is no price for applying.",
-    for: "Tech-literate creators who want relevant briefs, not a follower marketplace.",
-    included: [
-      "You apply with your platforms, audience size, and the topics you can teach",
-      "We review work you have already published",
-      "If there is a fit, we write when a brand brief matches your subject",
-      "There is no fee to apply, and no public rate for joining",
-      "Commercial terms are agreed per campaign, with you",
+    id: "enterprise",
+    name: "Enterprise",
+    price: "Custom pricing",
+    period: null,
+    featured: false,
+    features: [
+      "Unlimited influencer partnerships",
+      "Multi-platform campaigns",
+      "Custom content strategy",
+      "White-glove service",
+      "Real-time analytics",
+      "Quarterly business reviews",
+      "Dedicated team",
+      "24/7 priority support",
+      "Custom contract terms",
     ],
-    href: "/creators",
-    cta: "Join the network",
   },
-];
+] as const;
+
+function CheckIcon() {
+  return (
+    <svg className="price-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path
+        d="M3.2 8.3 6.4 11.5 12.8 4.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+      />
+    </svg>
+  );
+}
 
 export default function PricingPage() {
   return (
-    <main id="content" tabIndex={-1} className="shell page">
-      <header className="page-intro">
-        <p className="kicker">Pricing</p>
-        <h1>Scoped after discovery. Not a rate card.</h1>
+    <main id="content" tabIndex={-1} className="shell page pricing-page">
+      <header className="pricing-intro">
+        <h1>Simple, transparent pricing</h1>
         <p className="lede">
-          A sprint and a retainer are priced once we understand the product and the claim. The
-          creator network is not a purchase. The ranges further down are the same ones on the
-          inquiry form. They are orientation only.
+          Choose the plan that fits your campaign goals and budget. All plans include strategy,
+          matching, and reporting.
         </p>
       </header>
 
-      <ol className="offers">
-        {offers.map((offer) => (
-          <li key={offer.id} id={offer.id}>
-            <div className="offer-meta">
-              <p className="kicker">{offer.eyebrow}</p>
-              <h2>{offer.name}</h2>
-              <p className="plain">{offer.line}</p>
-              <p>
-                <span className="mini">For</span>
-                {offer.for}
-              </p>
-              <Link href={offer.href} className={offer.id === "network" ? "btn btn-ink" : "btn btn-signal"}>
-                {offer.cta}
-              </Link>
+      <ul className="price-grid">
+        {plans.map((plan) => (
+          <li
+            key={plan.id}
+            className={plan.featured ? "price-card price-card-featured" : "price-card"}
+          >
+            <div className="price-badge-slot">
+              {plan.featured ? <p className="price-badge">Recommended</p> : null}
             </div>
-            <div>
-              <p className="mini">Included</p>
-              <ul className="includes">
-                {offer.included.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
+            <h2>{plan.name}</h2>
+            <p className="price-amount">
+              {plan.price}
+              {plan.period ? <span className="price-period">{plan.period}</span> : null}
+            </p>
+            <ul className="price-features">
+              {plan.features.map((feature) => (
+                <li key={feature}>
+                  <CheckIcon />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/brands"
+              className={plan.featured ? "btn btn-signal" : "btn btn-ink"}
+            >
+              Get Started
+            </Link>
           </li>
-        ))}
-      </ol>
-
-      <h2>Budget ranges, for orientation</h2>
-      <p>
-        These are the ranges a brand can choose on the form. They tell us how you are thinking
-        about the work. They are not prices, and choosing one does not reserve it.
-      </p>
-      <ul className="ranges">
-        {BUDGET_RANGES.map((range) => (
-          <li key={range}>{range}</li>
         ))}
       </ul>
     </main>
