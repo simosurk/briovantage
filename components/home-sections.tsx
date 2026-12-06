@@ -86,10 +86,7 @@ export function HomeSections() {
             <h2>A proposal after a call.</h2>
             <p>
               Tell us the product and who has to understand it. We reply with a time to talk, then
-              a written proposal. Campaign plans are on the{" "}
-              <Link href="/pricing" className="text-link">
-                pricing page
-              </Link>.
+              a written proposal. The budget is scoped after discovery, not from a rate card.
             </p>
             <Link href="/brands" className="btn btn-signal">
               Book a call

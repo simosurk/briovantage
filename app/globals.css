@@ -783,140 +783,6 @@ textarea[aria-invalid="true"] {
   border-top: 1px solid rgba(14, 18, 24, 0.12);
 }
 
-.pricing-intro {
-  text-align: center;
-  padding: 3.25rem 0 2rem;
-}
-
-.pricing-intro h1 {
-  margin: 0;
-  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
-  line-height: 1.05;
-}
-
-.pricing-intro .lede {
-  margin: 1.1rem auto 0;
-  max-width: 38rem;
-}
-
-.price-grid {
-  display: grid;
-  gap: 1.15rem;
-  margin: 0;
-  padding: 0.5rem 0 0;
-  list-style: none;
-}
-
-.price-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 1.6rem 1.4rem 1.45rem;
-  background: #fffcf6;
-  color: #0e1218;
-  border: 1px solid rgba(14, 18, 24, 0.14);
-}
-
-.price-card-featured {
-  background: #0e1218;
-  color: #f4f1ea;
-  border-color: #0e1218;
-}
-
-.price-badge-slot {
-  display: flex;
-  align-items: center;
-  height: 2rem;
-  margin-bottom: 0.55rem;
-}
-
-.page .price-badge {
-  display: inline-flex;
-  align-items: center;
-  margin: 0;
-  min-height: 1.55rem;
-  padding: 0.18rem 0.58rem;
-  background: #e8ff47;
-  color: #0e1218;
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.page .price-card h2 {
-  margin: 0;
-  font-size: 1.85rem;
-  line-height: 1.1;
-}
-
-.page .price-amount {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem 0.55rem;
-  margin: 0.7rem 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2.15rem, 3vw, 2.85rem);
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-.price-period {
-  font-family: var(--font-outfit-family), sans-serif;
-  font-size: 0.95rem;
-  letter-spacing: 0;
-  color: #5c6570;
-}
-
-.price-card-featured .price-period {
-  color: rgba(244, 241, 234, 0.72);
-}
-
-.price-features {
-  display: grid;
-  gap: 0.72rem;
-  flex: 1;
-  align-content: start;
-  list-style: none;
-  margin: 1.45rem 0 1.55rem;
-  padding: 0;
-}
-
-.price-features li {
-  display: grid;
-  grid-template-columns: 1.1rem minmax(0, 1fr);
-  gap: 0.65rem;
-  align-items: start;
-  font-size: 0.98rem;
-  line-height: 1.4;
-}
-
-.page .price-features span {
-  min-width: 0;
-  overflow-wrap: break-word;
-}
-
-.price-check {
-  width: 1.05rem;
-  height: 1.05rem;
-  margin-top: 0.12rem;
-  color: #0e1218;
-}
-
-.price-card-featured .price-check {
-  color: #e8ff47;
-}
-
-.price-card .btn {
-  width: 100%;
-  margin-top: auto;
-}
-
-.price-card-featured :focus-visible {
-  outline-color: #e8ff47;
-}
-
 .post-list a {
   text-decoration: none;
 }
@@ -1094,7 +960,7 @@ textarea[aria-invalid="true"] {
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
       "logo menu"
-      "join book";
+      "join join";
     gap: 0.7rem 0.6rem;
     align-items: center;
     padding-top: 0.8rem;
@@ -1114,23 +980,15 @@ textarea[aria-invalid="true"] {
     justify-self: end;
   }
 
-  .header-join,
-  .header-bar .btn-signal {
+  .header-join {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.75rem;
-    white-space: nowrap;
-  }
-
-  .header-join {
     grid-area: join;
+    min-height: 2.75rem;
     border: 1px solid #0e1218;
     text-decoration: none;
-  }
-
-  .header-bar .btn-signal {
-    grid-area: book;
+    white-space: nowrap;
   }
 }
 
@@ -1221,12 +1079,6 @@ textarea[aria-invalid="true"] {
 
   .process h3 {
     white-space: nowrap;
-  }
-
-  .price-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    align-items: stretch;
   }
 
   .notes {

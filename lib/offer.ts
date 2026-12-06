@@ -1,4 +1,4 @@
-/** The public offer. Home, brands, and pricing should quote these lines, not invent new ones. */
+/** The public offer. Home and brands should quote these lines, not invent new ones. */
 
 export const services = [
   {

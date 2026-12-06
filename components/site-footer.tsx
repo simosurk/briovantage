@@ -14,7 +14,6 @@ export function SiteFooter() {
           <Link href="/brands">Brands</Link>
           <Link href="/creators">Creators</Link>
           <Link href="/about">About</Link>
-          <Link href="/pricing">Pricing</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/privacy">Privacy</Link>
         </nav>

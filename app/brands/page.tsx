@@ -97,10 +97,7 @@ export default function BrandsPage() {
           <h2 id="book-title">Tell us the product.</h2>
           <p className="lede">
             Tell us the product and who has to understand it. We reply with a time to talk, then a
-            written proposal. Campaign plans are on the{" "}
-            <Link href="/pricing" className="text-link">
-              pricing page
-            </Link>.
+            written proposal. The budget is scoped after discovery, not from a rate card.
           </p>
           <LeadForm audience="brand" />
         </div>

@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/brands",
     "/creators",
     "/about",
-    "/pricing",
     "/blog",
     "/privacy",
     ...posts.map((post) => `/blog/${post.slug}`),

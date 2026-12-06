@@ -54,7 +54,6 @@ A second note from the same email within a minute is refused. A hidden field is 
 | Creator page | `app/creators/page.tsx` |
 | Inquiry forms, privacy line, success text | `components/lead-form.tsx` and `app/actions.ts` |
 | About | `app/about/page.tsx` |
-| Pricing | `app/pricing/page.tsx` |
 | Blog notes | `lib/posts.ts` |
 | Budget ranges, platforms, audience sizes | `lib/options.ts` (the inquiry form reads this file) |
 | Footer | `components/site-footer.tsx` |
@@ -65,8 +64,8 @@ A second note from the same email within a minute is refused. A hidden field is 
 
 - The site does not publish a contact email. The forms do not send mail.
 - The site does not publish a founder biography, a phone number, a postal address, or a registration number. The photograph on the about page is a scene, not a portrait of a named person.
-- The pricing page lists campaign plans. The form still asks for a budget range as orientation for the first conversation.
-- The site does not publish client logos, case-study results, or other numbers it does not have.
+- There is no pricing page and no rate card. The brand form still asks for a budget range as orientation for the first conversation. The budget is scoped after discovery.
+- The site does not publish client logos, case-study results, follower totals, or other numbers it does not have.
 
 ## Stack
 

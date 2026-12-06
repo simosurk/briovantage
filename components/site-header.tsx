@@ -7,7 +7,6 @@ const links = [
   { href: "/brands", label: "Brands" },
   { href: "/creators", label: "Creators" },
   { href: "/about", label: "About" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/blog", label: "Blog" },
 ];
 
@@ -43,9 +42,6 @@ export function SiteHeader() {
         <div className="header-actions">
           <Link href="/creators" className="nav-link header-join">
             Join the network
-          </Link>
-          <Link href="/brands" className="btn btn-signal btn-compact">
-            Book a call
           </Link>
           <button
             type="button"

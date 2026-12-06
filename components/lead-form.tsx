@@ -124,7 +124,7 @@ function LeadFormFields({
             label="Budget range"
             required
             error={state.errors.budget}
-            hint="See the pricing page for campaign plans. This range is for the first conversation."
+            hint="This range is orientation for the first conversation. The budget is scoped after discovery."
           >
             <select
               id="budget"
